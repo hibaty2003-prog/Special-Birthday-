@@ -1,0 +1,389 @@
+HTML
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080F">
+<title>Birthday gift</title>
+<meta name="claude:search" content="A personal birthday surprise page styled as a classified intelligence transmission under a midnight sky. Features a typing intro, a black cat, a witty report, a letter, a hidden file and a final handwritten signature. Dark blue and black, with confetti.">
+<style>
+:root{
+  --navy:#071426; --ocean:#0A1930; --black:#05080F; --steel:#263D5B; --electric:#4389D8; --silver:#C9D3E0;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --hand:"Segoe Script","Snell Roundhand","Bradley Hand","Lucida Handwriting","Apple Chancery",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--black)}
+body{min-height:100vh;color:var(--silver);font-family:var(--serif);line-height:1.7;
+  background:radial-gradient(ellipse at 50% -10%,var(--ocean) 0%,var(--navy) 45%,var(--black) 100%) fixed;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#stars{z-index:0}#confetti{z-index:50}
+.mist{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(ellipse 60% 20% at 20% 80%,rgba(67,137,216,.10),transparent),radial-gradient(ellipse 50% 18% at 80% 65%,rgba(201,211,224,.06),transparent);
+  animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(6%)}}
+.wall{position:fixed;left:0;right:0;bottom:0;height:90px;z-index:0;pointer-events:none;opacity:.9;
+  background:linear-gradient(to top,#02040a 0,#02040a 55%,transparent);
+  clip-path:polygon(0 60%,8% 60%,8% 40%,22% 40%,22% 55%,40% 55%,40% 35%,58% 35%,58% 50%,76% 50%,76% 38%,100% 38%,100% 100%,0 100%)}
+section,header.hero{position:relative;z-index:2}
+.mono{font-family:var(--mono)}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+ 
+/* intro */
+#intro{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 22px 120px;position:fixed;inset:0;z-index:20;overflow-y:auto;
+  background:radial-gradient(ellipse at 50% 0,var(--ocean),var(--navy) 50%,var(--black));transition:opacity 1s,visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+#term{font-family:var(--mono);font-size:clamp(.78rem,3.2vw,.95rem);color:var(--electric);text-align:left;min-height:7.6em;letter-spacing:.06em;line-height:1.9}
+#term b{color:var(--silver);font-weight:400}
+.cur::after{content:"▌";animation:blink 1s steps(1) infinite;color:var(--electric)}
+@keyframes blink{50%{opacity:0}}
+.hide{opacity:0;transform:translateY(14px);transition:opacity 1.4s,transform 1.4s}
+.show{opacity:1;transform:none}
+#intro h1{font-weight:400;font-size:clamp(1.9rem,8.4vw,3.6rem);line-height:1.1;letter-spacing:.04em;color:#fff;margin:26px 0 10px;text-shadow:0 0 28px rgba(67,137,216,.55)}
+#intro .sub{font-style:italic;color:var(--silver);opacity:.85;font-size:clamp(1rem,3.8vw,1.2rem)}
+.btn{font-family:var(--mono);letter-spacing:.14em;font-size:.85rem;color:var(--silver);background:rgba(10,25,48,.7);border:1px solid var(--electric);
+  padding:15px 26px;margin-top:30px;cursor:pointer;position:relative;transition:.3s;-webkit-tap-highlight-color:transparent}
+.btn:hover,.btn:focus-visible{background:var(--electric);color:#02040a;box-shadow:0 0 30px rgba(67,137,216,.6);outline:none}
+.emblem{width:58px;height:auto;opacity:.9;filter:drop-shadow(0 0 8px rgba(67,137,216,.6))}
+.catbox{width:min(170px,44vw);margin-top:8px;opacity:0;transition:opacity 3s 1s}
+.catbox.on{opacity:1}
+.slash{position:fixed;z-index:60;left:-20%;top:42%;width:140%;height:3px;background:linear-gradient(90deg,transparent,#fff,var(--electric),transparent);
+  transform:rotate(-12deg) scaleX(0);opacity:0;pointer-events:none}
+.slash.go{animation:slash .9s ease-out}
+@keyframes slash{0%{transform:rotate(-12deg) scaleX(0);opacity:1}40%{transform:rotate(-12deg) scaleX(1);opacity:1;box-shadow:0 0 40px 10px rgba(67,137,216,.8)}100%{transform:rotate(-12deg) scaleX(1);opacity:0}}
+ 
+/* cat */
+.cat{display:block;width:100%;height:auto;overflow:visible;cursor:pointer}
+.cat .tail{transform-box:fill-box;transform-origin:0% 100%;animation:tail 4.5s ease-in-out infinite}
+.cat .tail.flick{animation:tailfast .5s ease-in-out 3}
+@keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@keyframes tailfast{50%{transform:rotate(-26deg)}}
+.cat .eye{transform-box:fill-box;transform-origin:center;animation:eye 6s infinite}
+@keyframes eye{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.05)}}
+.cat .ear{transform-box:fill-box;transform-origin:50% 100%}
+.cat:hover .ear.l{animation:ear .4s 2}
+@keyframes ear{50%{transform:rotate(-8deg)}}
+.say{font-family:var(--mono);font-size:.75rem;color:var(--electric);letter-spacing:.08em;min-height:1.6em;text-align:center;margin-top:6px}
+ 
+/* main */
+#main{opacity:0;visibility:hidden;transition:opacity 1.4s}
+#main.on{opacity:1;visibility:visible}
+.topbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:26px 0 6px;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--steel)}
+.topbar svg{width:34px}
+h2{font-weight:400;font-size:clamp(1.5rem,6vw,2.1rem);color:#fff;letter-spacing:.03em;margin-bottom:6px}
+.tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--electric);margin-bottom:22px;display:block}
+.blk{padding:64px 0 10px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+ 
+/* dossier */
+.log{list-style:none;border-left:1px solid var(--steel);margin-left:4px}
+.log li{font-family:var(--mono);font-size:.82rem;padding:13px 0 13px 18px;position:relative;line-height:1.55;border-bottom:1px solid rgba(38,61,91,.35)}
+.log li::before{content:"";position:absolute;left:-4px;top:21px;width:7px;height:7px;background:var(--electric);box-shadow:0 0 10px var(--electric);border-radius:50%}
+.log li.w::before{background:#d9b25b;box-shadow:0 0 10px #d9b25b}
+.log em{font-style:normal;color:var(--electric)}
+.log li.w em{color:#d9b25b}
+.log small{display:block;color:#6f86a3;font-size:.74rem;margin-top:2px}
+ 
+.status{font-size:.84rem;line-height:1.6;color:var(--silver);border:1px solid var(--steel);padding:14px 16px;margin-bottom:26px;background:rgba(10,25,48,.55)}
+.status em,.verdict em{font-style:normal;color:var(--electric)}
+.verdict{margin-top:30px;padding:20px 18px;border-top:1px solid var(--electric);border-bottom:1px solid var(--steel);font-size:.84rem;line-height:1.7}
+.verdict p+p{margin-top:12px;color:#fff}
+/* intercept */
+.card{border:1px solid var(--steel);background:linear-gradient(160deg,rgba(10,25,48,.85),rgba(5,8,15,.85));padding:22px;position:relative}
+.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--electric)}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.meta{font-family:var(--mono);font-size:.74rem;color:#7d93b0;letter-spacing:.06em;margin-bottom:12px}
+blockquote{font-size:1.2rem;font-style:italic;color:#fff;line-height:1.5;margin:6px 0 14px}
+.card p.mono{font-size:.82rem;color:var(--silver)}
+ 
+/* nickname */
+.nick{text-align:center;padding:50px 18px;border-top:1px solid var(--steel);border-bottom:1px solid var(--steel);position:relative}
+.nick .big{font-size:clamp(2rem,10vw,3.6rem);color:#fff;letter-spacing:.02em;line-height:1.15;text-shadow:0 0 30px rgba(67,137,216,.4);font-style:italic;margin:8px 0 22px}
+.nick .mono{font-size:.8rem;line-height:2;color:var(--silver)}
+.nick .mono span{color:var(--electric)}
+.nick p.q{font-style:italic;margin-top:24px;opacity:.85;max-width:30em;margin-inline:auto}
+ 
+/* letter */
+.letter{display:grid;gap:22px}
+.paper{border:1px solid var(--steel);padding:30px 24px;background:linear-gradient(180deg,rgba(10,25,48,.8),rgba(7,20,38,.6));font-size:1.07rem}
+.paper p{margin-bottom:1.15em;max-width:36em}
+.paper p:first-child{font-size:1.25rem;color:#fff}
+.paper p:last-child{margin-bottom:0}
+.paper p.sg{font-family:var(--hand);font-size:1.45rem;color:var(--silver);transform:rotate(-2deg);margin-top:1.4em}
+.catside{width:120px;justify-self:end;margin-top:-8px}
+ 
+/* classified */
+.file{width:100%;text-align:left;background:repeating-linear-gradient(135deg,rgba(38,61,91,.28) 0 10px,rgba(5,8,15,.6) 10px 20px);border:1px dashed var(--electric);color:var(--silver);padding:22px;cursor:pointer;font-family:var(--mono);transition:.3s}
+.file:hover,.file:focus-visible{box-shadow:0 0 28px rgba(67,137,216,.35);outline:none}
+.file .t{font-size:.85rem;letter-spacing:.12em;display:block}
+.file .r{display:block;margin-top:12px;height:10px;width:70%;background:#02040a}
+.file .r+.r{width:45%;margin-top:6px}
+.file .s{display:block;margin-top:12px;font-size:.72rem;color:var(--electric)}
+#secret{max-height:0;overflow:hidden;transition:max-height 1.4s ease}
+#secret.open{max-height:900px}
+#secret .paper{margin-top:16px;border-color:var(--electric)}
+#auth{font-family:var(--mono);font-size:.78rem;color:var(--electric);padding-top:14px;min-height:2.4em}
+ 
+/* finale */
+#finale{text-align:center;padding:90px 0 150px}
+#finale .catfin{width:min(190px,52vw);margin:0 auto 10px}
+#sig{margin-top:36px}
+#sig .l1{font-size:clamp(1.5rem,6.4vw,2.3rem);color:#fff;text-shadow:0 0 26px rgba(67,137,216,.5);opacity:0;transition:opacity 2s}
+#sig .l2{font-family:var(--hand);font-size:clamp(1.8rem,8vw,2.9rem);color:var(--silver);margin-top:14px;display:inline-block;clip-path:inset(0 100% 0 0);transform:rotate(-3deg);transition:clip-path 3.2s cubic-bezier(.5,0,.2,1) 1.8s}
+#sig.in .l1{opacity:1}#sig.in .l2{clip-path:inset(-10px -10px -10px 0)}
+footer{position:relative;z-index:2;text-align:center;font-family:var(--mono);font-size:.68rem;color:#4b6282;letter-spacing:.16em;padding-bottom:40px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="mist"></div><div class="wall"></div><canvas id="confetti"></canvas><div class="slash" id="slash"></div>
+ 
+<!-- Wings emblem (original symbolic design) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="wings" viewBox="0 0 120 70">
+  <g fill="none" stroke="#C9D3E0" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M58 40 L8 6 L24 30 L4 26 L22 44 L8 46 L34 58 L58 62Z" fill="#4389D8" fill-opacity=".18"/>
+    <path d="M62 40 L112 6 L96 30 L116 26 L98 44 L112 46 L86 58 L62 62Z" fill="#4389D8" fill-opacity=".18" transform="translate(0 0)"/>
+    <path d="M24 30 L58 40 M22 44 L58 50 M34 58 L58 56 M96 30 L62 40 M98 44 L62 50 M86 58 L62 56" stroke-width="1.2" opacity=".7"/>
+  </g>
+</symbol></defs></svg>
+ 
+<!-- INTRO -->
+<section id="intro">
+  <svg class="emblem" viewBox="0 0 120 70" aria-label="Wings emblem"><use href="#wings"/></svg>
+  <div id="term" class="cur" aria-live="polite"></div>
+  <div class="catbox" id="introCat"></div>
+  <h1 id="hb" class="hide">HAPPY 29TH BIRTHDAY, AIMENE.</h1>
+  <p id="sb" class="sub hide">Another year added to an already interesting system.</p>
+  <button id="access" class="btn hide">ACCESS BIRTHDAY PROTOCOL →</button>
+</section>
+ 
+<!-- MAIN -->
+<main id="main">
+ <div class="wrap">
+  <div class="topbar"><svg viewBox="0 0 120 70"><use href="#wings"/></svg><span>SURVEY FILE · SUBJECT: AIMENE · AGE 29</span></div>
+ 
+  <section class="blk rv">
+    <h2>INDIVIDUAL REPORT: AIMENE</h2><span class="tag">CONFIDENTIAL · INTERNAL REVIEW · AGE 29</span>
+    <p class="status mono"><em>Status:</em> An exceptionally rare specimen. Mildly problematic. Further observation strongly recommended. 🖤</p>
+    <ul class="log">
+      <li class="w"><em>Warning:</em> May turn a simple question into a full-scale investigation.</li>
+      <li><em>Cognitive activity:</em> Permanently running. Multiple scenarios processing simultaneously.</li>
+      <li><em>Efficiency level:</em> Exceptionally high. Questionable when it comes to sleeping.</li>
+      <li><em>Social battery:</em> Selectively rechargeable. Surprisingly sociable when the company is worth his time; equally capable of disappearing into his own world without prior notice.</li>
+      <li><em>Planning horizon:</em> Several years ahead. Contingency plans have their own contingency plans.</li>
+      <li class="w"><em>Tolerance for unnecessary inefficiency:</em> Critically low. Will identify the problem, analyze it, and probably redesign the entire system. His Ni really deserves its own investigation.</li>
+      <li><em>Opinions:</em> Researched, cross-referenced, and defended with remarkable conviction. Revision requests are subject to strict evaluation. He is, naturally, convinced he's always right!</li>
+      <li><em>Decision-making:</em> Evidence-based, calculated, and rarely spontaneous. Internal committee meetings may take place before a final answer is issued.</li>
+      <li><em>Attention to detail:</em> Suspiciously high. Nothing escapes unnoticed.</li>
+      <li><em>Conversation capability:</em> Can turn a perfectly ordinary conversation into something genuinely thought-provoking. Discussions rarely remain superficial for long.</li>
+      <li><em>Debate protocol:</em> Neither side concedes. Both sides gather more arguments. Both seem to enjoy this far too much.</li>
+      <li class="w"><em>Sense of humor:</em> Dark. Delivered deadpan and perfectly timed. He throws in dark jokes whenever he gets the opportunity, and somehow manages to make me laugh ridiculously hard.</li>
+      <li><em>Dark facts:</em> Stored in bulk. Released without warning, usually in the middle of an otherwise peaceful moment 🖤 or whenever the conversation threatens to become boring.<small>Source reliability: Annoyingly high. ✨ I check. Every time.</small></li>
+      <li><em>Emotional expression:</em> Selectively available. Understated. Occasionally disguised as practical concern. Detectable by trained observers only. Although, when it comes to expressing himself to Hiba, he does rather well. Hiba happens to be a pretty good observer, after all.</li>
+      <li><em>Unexpected discovery:</em> An unexpectedly silly side exists beneath the serious exterior. A particularly appreciated discovery, actually. Access appears to be selectively granted.</li>
+      <li><em>Voice:</em> Genuinely one of the nicest voices I've ever heard. His vocal cords seem to be in excellent working condition, and the overall vocal quality is exceptionally good.<small>Official recommendation: Use it more. Preferably for me.</small></li>
+      <li><em>Effect on my neurons:</em> Makes them work. Makes them strike. Occasionally both within the same minute.</li>
+      <li><em>Laughter induced:</em> Frequent, unauthorized, and often right after I've declared something terrible. 🤣</li>
+      <li class="w"><em>Exception report:</em> One particular Se function appears to be operating below expected capacity. Further investigation warranted.</li>
+      <li><em>Compatibility assessment:</em> Unusually interesting. Intellectual friction levels: high. Mutual stubbornness: concerning. Continued interaction: strongly recommended.</li>
+      <li><em>Additional recommendation:</em> Occasionally stop treating life like an engineering problem that needs optimizing. Some things are worth experiencing without calculating every possible outcome. Your assigned humanized Se will be right here, present throughout the process.</li>
+    </ul>
+    <div class="verdict mono">
+      <p><em>CURRENT STATUS:</em> 29 years of being an intellectual menace.</p>
+      <p><em>FINAL ASSESSMENT:</em> An exceptionally rare specimen. Further observation remains highly recommended. 🖤</p>
+    </div>
+  </section>
+ 
+  <section class="blk rv">
+    <h2>First Contact</h2><span class="tag">INTERCEPTED TRANSMISSION · ARCHIVED</span>
+    <div class="card">
+      <div class="meta">02/10/2026 · 20:15 · SENDER: nimblue</div>
+      <blockquote>“hi, sure let's burn your neurons, and makes you an orange cat”</blockquote>
+      <p class="mono">Threat level: moderate.<br>Outcome: the orange cat is still here. She is, regrettably, thriving.</p>
+    </div>
+  </section>
+ 
+  <section class="blk rv">
+    <div class="nick">
+      <span class="tag">PRIVATE DESIGNATION</span>
+      <div class="big">Mein Lieblingsnerd</div>
+      <div class="mono">
+        <span>Official designation:</span> Mein Lieblingsnerd.<br>
+        <span>Classification:</span> Irreplaceable intellectual nuisance.<br>
+        <span>Status:</span> Highly appreciated. Occasionally impossible.
+      </div>
+      <p class="q">Among all the variables in this rather unpredictable universe, you're my favorite constant.</p>
+    </div>
+  </section>
+ 
+  <section class="blk rv">
+    <h2>The Birthday Letter</h2><span class="tag">ENCRYPTED · DECODED FOR YOUR EYES ONLY</span>
+    <div class="letter">
+      <div class="paper">
+        <p>To my Lieblingsnerd,</p>
+        <p>Another year of being an intellectual menace to society lol. Overthinking, calculating, analyzing, and trying to optimize absolutely everything, as if leaving room for mistakes were a crime. And, of course, occasionally making me wonder whether your phone battery has a personal vendetta against you. At this point, I'm starting to suspect the whole system is conspiring against you lol.</p>
+        <p>I hope you know how much I've enjoyed getting to know the person behind that very busy mind of yours. Not just the person everyone gets to see, but also the version of you that comes out when no one's around. The "Who are you when no one's watching?" version. I've genuinely enjoyed learning about your past, the little Aimene kid, your different stages of life, the person you are today, and all those thoughts, perspectives, and stubborn opinions of yours. Even when I disagree with you, I can't help but enjoy our attempts to convince each other otherwise lol.</p>
+        <p>From our morning conversations and your little updates to discussing your projects, your restaurant plans, and all the random things we somehow end up talking about, I've come to appreciate these little pieces of your everyday life more than you might think.</p>
+        <p>And should I say something about your lovely voice? It's genuinely one of the most beautiful I've heard. Your vocal cords are quite unique and apparently healthy, and I particularly like it when you let them work for ME. I hope you make good use of those new AirPods lol.</p>
+        <p>I like getting to see the different sides of you: the ambitious one, the perfectionist 1w2 who wants everything to work properly (although, let's be honest, you're a perfectionist through and through), the one who gets discouraged sometimes but keeps going anyway, and the unexpectedly silly, softer side that occasionally makes an appearance despite your serious reputation. Especially with me, apparently lol.</p>
+        <p>I hope 29 brings you closer to everything you've been working towards. More accomplishments, fewer unnecessary headaches, good health, peace of mind, and opportunities that make all your efforts worthwhile, Inshallah. And hey, don't forget to enjoy the process occasionally instead of treating every aspect of life like another engineering problem that needs solving. You have your humanized Se now, after all. Consider it an additional resource at your disposal lol.</p>
+        <p>You're quite an interesting exception, you know.</p>
+        <p>Happy birthday, my Lieblingsnerd. I hope you never underestimate how much I believe in you and your ability to make things happen. I'll always be in your corner, and quite ready to go to war alongside you when necessary. May the harmony between us go beyond our differences, our endless debates, and our occasionally conflicting ways of seeing things.</p>
+        <p class="sg">Your dear Se, silly girl. ♡</p>
+      </div>
+      <div class="catside" id="sideCat"></div>
+    </div>
+  </section>
+ 
+  <section class="blk rv">
+    <button class="file" id="fileBtn" aria-expanded="false" aria-controls="secret">
+      <span class="t">CLASSIFIED FILE — AUTHORIZED ACCESS ONLY</span>
+      <span class="r"></span><span class="r"></span>
+      <span class="s">[ tap to request clearance ]</span>
+    </button>
+    <div id="auth"></div>
+    <div id="secret"><div class="paper">
+      <p>You found the file. Of course you did. You check things.</p>
+      <p>I wanted one part of this to be only for you. Thank you for answering my strange questions seriously, for being patient with me, and for turning one random message in one random server into the best accident of my year.</p>
+      <p>You said you would burn my neurons. You did. I would like to report that I regret nothing, and that the orange cat has never been happier.</p>
+    </div></div>
+  </section>
+ 
+  <section id="finale" class="rv">
+    <div class="catfin" id="finCat"></div>
+    <div class="say" id="finSay">The subject is watching. Pretending not to.</div>
+    <button class="btn" id="finalBtn">OPEN FINAL TRANSMISSION →</button>
+    <div id="sig">
+      <div class="l1">Happy birthday, Aimene. ♡</div>
+      <div class="l2">Your dear Se, silly girl.</div>
+    </div>
+  </section>
+ </div>
+ <footer>END OF TRANSMISSION</footer>
+</main>
+ 
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ 
+/* ---------- cat (original SVG) ---------- */
+function cat(){
+ return '<svg class="cat" viewBox="0 0 220 250" role="img" aria-label="A black cat looking up at the stars">'+
+ '<g fill="#02040a" stroke="#4389D8" stroke-opacity=".55" stroke-width="1.6" stroke-linejoin="round">'+
+ '<path class="tail" d="M150 232 C205 232 218 190 200 160 C196 152 204 148 208 156 C232 196 212 246 150 246Z"/>'+
+ '<path d="M52 246 C42 176 62 134 96 118 L134 118 C168 138 180 188 168 246Z"/>'+
+ '<path d="M82 112 C70 74 90 58 116 58 C142 58 158 76 146 112Z"/>'+
+ '<path class="ear l" d="M84 74 L86 30 L112 58Z"/><path class="ear" d="M120 58 L146 30 L148 76Z"/></g>'+
+ '<g fill="#f0c968"><ellipse class="eye" cx="102" cy="86" rx="7" ry="4.2"/><ellipse class="eye" cx="132" cy="86" rx="7" ry="4.2"/></g>'+
+ '<g stroke="#C9D3E0" stroke-opacity=".6" stroke-width="1" fill="none" stroke-linecap="round">'+
+ '<path d="M80 98 L48 92 M80 102 L48 104 M154 98 L186 92 M154 102 L186 104"/></g></svg>';
+}
+["introCat","sideCat","finCat"].forEach(function(id){$(id).innerHTML=cat()});
+var lines=["Purr. Observation: confirmed.","Affection: classified.","Request denied. Pet him anyway.","He tolerates this. Barely.","Status: pretending not to be pleased."];
+var li=0;
+document.querySelectorAll(".cat").forEach(function(c){
+ c.addEventListener("click",function(){
+  var t=c.querySelector(".tail");t.classList.remove("flick");void t.getBoundingClientRect();t.classList.add("flick");
+  var box=c.closest("#introCat")?null:null;
+  var say=$("finSay");
+  if(c.closest("#finCat")){say.textContent=lines[li++%lines.length]}
+ });
+});
+ 
+/* ---------- stars & particles ---------- */
+var sc=$("stars"),sx=sc.getContext("2d"),stars=[],W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;[sc,$("confetti")].forEach(function(c){c.width=W*dpr;c.height=H*dpr});
+ sx.setTransform(dpr,0,0,dpr,0,0);cx.setTransform(dpr,0,0,dpr,0,0);
+ stars=[];var n=Math.round(W*H/5500);for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:Math.random()*.02+.005,v:Math.random()*.12+.02,b:Math.random()<.12})}
+var cc=$("confetti"),cx=cc.getContext("2d"),bits=[];
+size();addEventListener("resize",size);
+function frame(){
+ sx.clearRect(0,0,W,H);
+ for(var i=0;i<stars.length;i++){var s=stars[i];s.p+=s.s;s.y-=s.v*.3;if(s.y<-2){s.y=H+2;s.x=Math.random()*W}
+  var a=.35+.65*Math.abs(Math.sin(s.p));sx.globalAlpha=a;sx.fillStyle=s.b?"#8fb9ee":"#e6edf7";
+  sx.beginPath();sx.arc(s.x,s.y,s.r,0,6.283);sx.fill();
+  if(s.b){sx.globalAlpha=a*.15;sx.beginPath();sx.arc(s.x,s.y,s.r*5,0,6.283);sx.fill()}}
+ cx.clearRect(0,0,W,H);
+ for(var j=bits.length-1;j>=0;j--){var b=bits[j];b.vy+=.12;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.l--;
+  if(b.l<=0||b.y>H+20){bits.splice(j,1);continue}
+  cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.globalAlpha=Math.min(1,b.l/40);cx.fillStyle=b.c;cx.fillRect(-b.w/2,-b.h/2,b.w,b.h);cx.restore()}
+ requestAnimationFrame(frame)}
+frame();
+var cols=["#4389D8","#C9D3E0","#ffffff","#263D5B","#7fb0ee"];
+function burst(n,ox,oy){if(reduce)n=Math.round(n/4);
+ for(var i=0;i<n;i++){var a=Math.random()*6.283,sp=Math.random()*9+3;
+  bits.push({x:ox==null?W/2:ox,y:oy==null?H*.55:oy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-5,w:Math.random()*8+4,h:Math.random()*4+3,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],l:120+Math.random()*80})}}
+ 
+/* ---------- typing intro ---------- */
+function sleep(ms){return new Promise(function(r){setTimeout(r,reduce?Math.min(ms,30):ms)})}
+async function type(el,html,speed){
+ var out="",i=0;
+ while(i<html.length){if(html[i]==="<"){var e=html.indexOf(">",i);out+=html.slice(i,e+1);i=e+1}else{out+=html[i++];el.innerHTML=out;await sleep(speed)}}
+ el.innerHTML=out}
+async function intro(){
+ var t=$("term");
+ var script=[["CLASSIFIED TRANSMISSION","<br>"],["Subject: <b>AIMENE</b>","<br>"],["Age: <b>29</b>","<br>"],["Status: <b>Exceptionally rare human detected.</b>",""]];
+ var done="";
+ await sleep(700);
+ for(var k=0;k<script.length;k++){
+  var d=document.createElement("span");t.innerHTML=done;
+  var tmp=document.createElement("span");t.appendChild(tmp);
+  await type(tmp,script[k][0],34);
+  done+=tmp.innerHTML+script[k][1];t.innerHTML=done;await sleep(350)}
+ t.classList.remove("cur");
+ $("introCat").classList.add("on");
+ await sleep(1400);
+ [$("hb"),$("sb"),$("access")].forEach(function(e){e.classList.add("show")});
+ await sleep(1200);
+ $("hb").style.transitionDelay="0s";
+}
+intro();
+ 
+/* ---------- access ---------- */
+$("access").addEventListener("click",function(){
+ var s=$("slash");s.classList.add("go");
+ burst(160);setTimeout(function(){burst(90,W*.2,H*.4);burst(90,W*.8,H*.4)},350);
+ setTimeout(function(){
+  $("intro").classList.add("gone");$("main").classList.add("on");window.scrollTo(0,0);watch()
+ },650);
+ setTimeout(function(){s.classList.remove("go")},1100);
+});
+ 
+/* ---------- reveal on scroll ---------- */
+function watch(){
+ var els=document.querySelectorAll(".rv");
+ if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+ els.forEach(function(e){io.observe(e)});
+}
+ 
+/* ---------- classified file ---------- */
+var opened=false;
+$("fileBtn").addEventListener("click",async function(){
+ if(opened)return;opened=true;
+ var a=$("auth"),btn=this;btn.setAttribute("aria-expanded","true");
+ var steps=["Verifying identity…","Subject recognized: Aimene.","Clearance: granted. Obviously."];
+ for(var i=0;i<steps.length;i++){a.textContent=steps[i];await sleep(750)}
+ a.textContent="";$("secret").classList.add("open");burst(60,W/2,H*.5);
+ setTimeout(function(){$("secret").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})},400);
+});
+ 
+/* ---------- final reveal ---------- */
+$("finalBtn").addEventListener("click",function(){
+ this.style.display="none";$("finSay").textContent="";
+ burst(200);setTimeout(function(){burst(120,W*.25,H*.45);burst(120,W*.75,H*.45)},500);
+ $("sig").classList.add("in");
+ setTimeout(function(){$("sig").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})},300);
+});
+})();
+</script>
+</body>
+</html>
